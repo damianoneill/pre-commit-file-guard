@@ -1,0 +1,27 @@
+# pre-commit hook registry
+# See https://pre-commit.com/#new-hooks
+#
+# Usage in your .pre-commit-config.yaml:
+#
+#   repos:
+#     - repo: https://github.com/damianoneill/pre-commit-file-guard
+#       rev: v1.0.0
+#       hooks:
+#         - id: file-guard
+#           args:
+#             - --watch=helm/
+#             - --require=helm/Chart.yaml
+#             - --require=cdp-flux/release.yaml
+#             - --check=version-bump
+#             - --extract=^\s*version:\s*["=]?([0-9]+\.[0-9]+\.[0-9]+)
+
+- id: file-guard
+  name: File change guard
+  description: >
+    When watched files/directories change, assert that required files are also
+    updated. Supports three check strategies: version-bump (value must change),
+    non-empty (file must have content), regex-match (file must match pattern).
+  language: script
+  entry: hooks/file-guard.sh
+  pass_filenames: false
+  args: []
